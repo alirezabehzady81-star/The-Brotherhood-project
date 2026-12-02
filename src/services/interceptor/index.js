@@ -6,15 +6,25 @@ export const http = axios.create({
 });
 
 http.interceptors.request.use(
-  (req) =>{
-  const token =localStorage.getItem("accessToken")
-  req.headers.Authorization=`Bearer${token}`
-  return req
+  (req) => {
+    const token = localStorage.getItem("accessToken");
+
+    if (token) {
+      req.headers.Authorization = `Bearer ${token}`;
+    } else {
+      delete req.headers.Authorization;
+    }
+
+    return req;
   },
-  (error) => error,
+  (error) => Promise.reject(error)
 );
 
 http.interceptors.response.use(
   (res) => res,
   (error) => Promise.reject(error),
 );
+
+
+
+
