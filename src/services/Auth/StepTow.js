@@ -1,4 +1,7 @@
 import { http } from "../interceptor";
 
-export const verifyMessage = (phoneNumber, verifyCode) =>
-  http.post("/Sign/VerifyMessage", { gmail: phoneNumber, verifyCode });
+export const verifyMessage = (email, verifyCode) =>
+  http.post("/Sign/VerifyMessage", {
+    gmail: email,
+    verifyCode,
+  });
