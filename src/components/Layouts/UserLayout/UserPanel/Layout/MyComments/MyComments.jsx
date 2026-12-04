@@ -1,21 +1,128 @@
-import React from 'react'
-import UserTable from '../../../../../common/UserTable/UserTable'
 
-const columns = ['کد دیدگاه', 'دیدگاه در', 'دسته‌بندی', 'وضعیت', 'زمان', '', '']
-const gridColumns = "grid-cols-[70px_2fr_1fr_1fr_1fr_35px_35px]"
+import React from "react";
+import { useQuery } from "@tanstack/react-query";
+import UserTable from "../../../../../common/UserTable/UserTable";
+import { http } from "../../../../../../services/interceptor";
 
-const data = [
-  { id: 1, values: ['#366', 'عنوان مقاله اول', 'آموزشی', 'تأیید شده', '۱۴۰۴/۰۸/۱۲'] },
-  { id: 2, values: ['#367', 'عنوان مقاله دوم', 'برنامه‌نویسی', 'در انتظار تأیید', '۱۴۰۴/۰۸/۱۵'] },
-]
+const columns = [
+  "کد دیدگاه",
+  "دیدگاه در",
+  "دسته‌بندی",
+  "وضعیت",
+  "زمان",
+  "",
+  "",
+];
 
-const MyComments = () => (
-  <UserTable
-    columns={columns}
-    data={data}
-    gridColumns={gridColumns}
-    actionType="show"
-  />
-)
+const gridColumns =
+  "grid-cols-[70px_2fr_1fr_1fr_1fr_35px_35px]";
 
-export default MyComments
+const MyComments = () => {
+  const {
+    data: commentsResponse,
+    isLoading,
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ["myComments"],
+    queryFn: async () => {
+      const [courses, news] = await Promise.all([
+        http.get("/SharePanel/GetMyCoursesComments"),
+        http.get("/SharePanel/GetMyNewsComments"),
+      ]);
+
+      console.log("MY COURSE COMMENTS:", courses.data);
+      console.log("MY NEWS COMMENTS:", news.data);
+
+      return {
+        courses: courses.data,
+        news: news.data,
+      };
+    },
+  });
+
+  if (isLoading) {
+    return (
+      <div className="w-full py-10 text-center">
+        در حال دریافت دیدگاه‌ها...
+      </div>
+    );
+  }
+
+  if (isError) {
+    console.error("GET MY COMMENTS ERROR:", error);
+
+    return (
+      <div className="w-full py-10 text-center text-red-500">
+        دریافت دیدگاه‌ها با خطا مواجه شد.
+      </div>
+    );
+  }
+
+  const extractList = (response) => {
+    const result =
+      response?.data ??
+      response?.result ??
+      response;
+
+    if (Array.isArray(result)) return result;
+
+    return (
+      result?.list ??
+      result?.items ??
+      result?.data ??
+      []
+    );
+  };
+
+  const courseComments = extractList(commentsResponse?.courses);
+  const newsComments = extractList(commentsResponse?.news);
+
+  const allComments = [
+    ...courseComments.map((item) => ({
+      ...item,
+      commentCategory: "دوره",
+    })),
+    ...newsComments.map((item) => ({
+      ...item,
+      commentCategory: "خبر",
+    })),
+  ];
+
+  const data = allComments.map((item, index) => ({
+    id: item.id ?? item.commentId ?? index + 1,
+    values: [
+      `#${item.id ?? item.commentId ?? index + 1}`,
+      item.courseTitle ??
+        item.newsTitle ??
+        item.title ??
+        item.parentTitle ??
+        "-",
+      item.commentCategory,
+      item.statusName ?? item.status ?? "-",
+      item.creationDate ??
+        item.insertDate ??
+        item.date ??
+        "-",
+    ],
+  }));
+
+  if (data.length === 0) {
+    return (
+      <div className="w-full py-10 text-center">
+        دیدگاهی برای نمایش وجود ندارد.
+      </div>
+    );
+  }
+
+  return (
+    <UserTable
+      columns={columns}
+      data={data}
+      gridColumns={gridColumns}
+      actionType="show"
+    />
+  );
+};
+
+export default MyComments;

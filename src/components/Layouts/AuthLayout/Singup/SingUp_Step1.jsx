@@ -97,7 +97,7 @@ const SingUp_Step1 = () => {
                   </button>
 
                   <Link
-                    to="/login"
+                    to="/Authentication/login"
                     className="text-[#008E8B] text-[12px] font-bold"
                   >
                     ورود

@@ -60,7 +60,7 @@ const SingUp_Step3 = () => {
       const data = res.data ?? res;
 
       if (data.success) {
-        navigate("/login", {
+        navigate("/Authentication/login", {
           state: { email },
           replace: true,
         });
