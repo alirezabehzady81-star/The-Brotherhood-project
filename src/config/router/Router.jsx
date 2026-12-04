@@ -24,7 +24,7 @@ const Routes = createBrowserRouter([
   
   },
       {
-    path: "/ArticlesNewsDetail",
+   path: "/ArticlesNewsDetail/:id",
     element: <ArticleNewsDetails/>,
   
   },

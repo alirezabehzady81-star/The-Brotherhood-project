@@ -4,7 +4,6 @@ export const TeacherContent = ({
 }) => {
   return (
     <section className="w-full px-4 py-10">
-      {/* هدر */}
       <div className="flex flex-col items-center text-center">
         <div className="flex items-center gap-2">
           <span className="size-2.5 rounded-full bg-teal-400" />
@@ -13,9 +12,7 @@ export const TeacherContent = ({
         <p className="mt-2 text-xs text-gray-400 sm:text-sm">{caption}</p>
       </div>
 
-      {/* بنر */}
       <div className="relative mx-auto mt-10 w-full max-w-6xl">
-        {/* پس‌زمینه: توی موبایل ارتفاع خودش رو از محتوا می‌گیره */}
         <img
           src="/src/img/Rectangle 15.svg"
           alt=""

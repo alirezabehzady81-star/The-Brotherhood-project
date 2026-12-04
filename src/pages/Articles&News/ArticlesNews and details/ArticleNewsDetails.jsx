@@ -7,6 +7,8 @@ import Comment from "./Comment";
 import RelatedCourses from "./CourseCard";
 import Footer from "../../../components/partials/Footer/Footer";
 import Header from "../../../components/partials/Header/Header";
+import { useParams } from "react-router-dom";
+import { GetArticleDetail } from "../../../services/ArticleNews/GetArticleDetail";
 
 const courses = [
   { id: 1, title: "دوره تخصصی ترفند های طراحی فرانت اند", image: "/src/img/ff1800fa69286aff4819156512be6e0b2ffd22d9.jpg", href: "" },
@@ -22,6 +24,16 @@ const choice = [
 ];
 
 export function ArticleNewsDetails() {
+   const { id } = useParams();
+  const { data, isLoading, isError } = GetArticleDetail(id);
+
+  if (isLoading) return <p>در حال بارگذاری...</p>;
+  if (isError) return <p>خطا در دریافت خبر</p>;
+
+  const news = data?.detailsNewsDto;
+  const comments = data?.commentDtos ?? [];
+
+
   return (
     <div className="w-full min-h-screen overflow-x-hidden bg-[#F9F9F9]">
       <div className="w-full h-16 md:h-30 bg-[#F9F9F9]">
@@ -35,15 +47,22 @@ export function ArticleNewsDetails() {
 
         <section className="w-full lg:flex-1 min-w-0 flex flex-col space-y-4">
           <NewsCard
-            title="ری اکت چیست و چه کاربرد هایی دارد؟ + ۵ دلیل استفاده از ری اکت"
-            author="مهدی اصغری"
-            date="1403/01/18"
-            views={56}
-            link=""
-          />
-          <BigCard />
-          <ContentFooter />
-          <Comment />
+      title={news?.title ?? news?.googleTitle}
+      author={news?.addUserFullName}
+      date={new Date(news?.insertDate).toLocaleDateString("fa-IR")}
+      views={news?.currentView}
+      link=""
+    />
+        <BigCard
+  image={news?.currentImageAddress} describe={news?.describe}
+    />
+         <ContentFooter
+  rating={news?.newsRate?.avg}
+  rateCount={news?.newsRate?.count}
+  likeCount={news?.currentLikeCount}
+  dislikeCount={news?.currentDissLikeCount}
+/>
+<Comment comments={comments} />
         </section>
 
 

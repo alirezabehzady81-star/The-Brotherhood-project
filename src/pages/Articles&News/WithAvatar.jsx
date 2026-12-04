@@ -24,23 +24,10 @@ if (isLoading) return <p>در حال بارگذاری...</p>;
 const articles = data?.news ?? data?.items ?? [];
 
 
-
-
-
-
-
-  // const articleData = useSelector((state) => state.article);
-  // const { data, refetch } = GetArticleList(articleData.params);
-  // console.log("data ==>", data);
-  // useEffect(() => {
-  //   refetch();
-  // }, [articleData.params, refetch]);
-
-  // const data = []
   return (
     <div className="  w-230 h-fit  my-4  gap-5 md:flex flex-wrap sm:block  justify-center">
       {articles.map((item) => (
-        <div className="w-72.25 gap-0 overflow-hidden p-0 h-95.25 ">
+        <div  key={item.id}  className="w-72.25 gap-0 overflow-hidden p-0 h-95.25 ">
           <img
             alt="انگولار بهتر است یا ری اکت؟"
             className="block h-42.5 mt-0 rounded-[18px] w-full object-cover "
@@ -73,7 +60,7 @@ const articles = data?.news ?? data?.items ?? [];
             </div>
 
             <Link
-              to={"/ArticlesNewsDetail"}
+              to={`/ArticlesNewsDetail/${item.id}`}
               className="flex items-center justify-center gap-0.5 text-xs font-semibold text-orange-500"
             >
               <MdKeyboardArrowLeft dir="rtl" className=" text-base" />
