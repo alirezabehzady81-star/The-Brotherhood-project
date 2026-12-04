@@ -35,7 +35,7 @@ export const BigCard = () => {
 
       <p>این ساده‌ترین جواب مقدماتی برای درک سوال «ری اکت چیست؟» می‌تونه باشه!</p>
     </article>
-<img src="/src/img/b34af91c909626fcb0578636953084bea527bc56.png"    className={` w-[575px] h-[300px] object-cover `}  />
+<img src="/src/img/b34af91c909626fcb0578636953084bea527bc56.png"    className={` w-143.75 h-75 object-cover `}  />
 <CustomStyless/>
 <button
   type="button"

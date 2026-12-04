@@ -10,7 +10,7 @@ function CourseCard({ title, image, href = "#" }) {
       <img
         src={image}
         alt={title}
-        className="h-[72px] w-28 shrink-0 rounded-md object-cover"
+        className="h-18 w-28 shrink-0 rounded-md object-cover"
       />
 
       <div className="text-right flex min-w-0 flex-1 flex-col justify-between gap-3 self-stretch">

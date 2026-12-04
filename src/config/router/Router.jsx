@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
-// import pages
-import { MainLayout } from "../../components/Layouts/MainLayout/MainLayout";
+
+// import { MainLayout } from "../../";
 import {Landing} from "../../pages/Landing/Landing";
 import ArticlesNews from "../../pages/Articles&News/Articles&News";
 import { ArticleNewsDetails } from "../../pages/Articles&News/ArticlesNews and details/ArticleNewsDetails";
@@ -15,7 +15,7 @@ import Comments from "../../pages/Userprofile/Dashboard/Comments";
 const Routes = createBrowserRouter([
   {
     path: "/",
-    element: <MainLayout />,
+    // element: <MainLayout />,
     children: [{ path: "/", element: <Landing /> }],
   },
     {

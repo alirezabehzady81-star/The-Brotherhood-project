@@ -1,58 +1,55 @@
-
 export const TeacherContent = ({
   title = "محبوب ترین دسته بندی ها",
   caption = "گستره وسیعی از محبوب ترین دوره ها",
-
 }) => {
   return (
-    <>
-<div className="w-100% h-[100px] flex justify-center mt-10">
-<div className="w-[370px] h-[90px] flex flex-col items-center ">
-      <div className="flex items-center gap-2 ">
-        <span className="size-2.5 rounded-full bg-teal-400" />
-        <h2 className="text-2xl font-bold text-slate-900">{title}</h2>
+    <section className="w-full px-4 py-10">
+      {/* هدر */}
+      <div className="flex flex-col items-center text-center">
+        <div className="flex items-center gap-2">
+          <span className="size-2.5 rounded-full bg-teal-400" />
+          <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">{title}</h2>
+        </div>
+        <p className="mt-2 text-xs text-gray-400 sm:text-sm">{caption}</p>
       </div>
-      <p className="text-right mt-2 text-xm text-gray-400">{caption}</p>
-</div>
-</div>
-<div className="flex w-100% h-[496px] relative justify-center items-center-safe">
-<div className=" w-100% h-[496px] relative ">
-<img src="/src/img/Rectangle 15.svg" alt="" className="flex relative" />
 
-<div className="w-full h-full flex absolute  top-0 justify-between">
+      {/* بنر */}
+      <div className="relative mx-auto mt-10 w-full max-w-6xl">
+        {/* پس‌زمینه: توی موبایل ارتفاع خودش رو از محتوا می‌گیره */}
+        <img
+          src="/src/img/Rectangle 15.svg"
+          alt=""
+          className="absolute inset-0 -z-0 h-full w-full rounded-3xl object-cover"
+        />
 
-<div className=" w-[395px] h-[400px]  ml-50 -top-3">
-<img src="/src/img/teacher slider.svg" alt="" className="" />
-</div>
-
-<div className="  h-[262px] w-1/2 mt-20  items-center">
-        <div className=" w-[450px] h-full flex justify-center m-auto ">
-          <div className="h-[280px] space-y-1 items-center justify-center flex flex-col w-full">
-            <div dir="rtl" className="w-full h-[60px] text-right flex flex-row gap-1">
-              <p className="font-bold text-[25px] flex flex-row text-[#003231] ">برترین اساتید</p>
-              <p className="font-bold text-[25px] text-[#006865]">رو همینجا پیدا می کنید!!</p>
-            </div>
-
-            <div className=" flex flex-col justify-center items-center ">
-              <span className="font-normal text-[20px]  text-[#555555] text-right ">
-                برجسته ترین اساتید بزرگترین مجموعه برنامه نویسی
-              </span>
-              <span className="font-normal text-[20px]  text-[#555555] text-right flex-row-reverse">
+        <div
+          dir="rtl"
+          className="relative flex flex-col items-center gap-6 px-4 py-8
+                     md:flex-row md:justify-between md:gap-10 md:px-12 md:py-0 md:min-h-[400px]"
+        >
+          <div className="flex w-full flex-col gap-3 text-center md:w-1/2 md:text-right">
+            <h3 className="flex flex-wrap justify-center gap-x-2 text-xl font-bold sm:text-2xl md:justify-start">
+              <span className="text-[#003231]">برترین اساتید</span>
+              <span className="text-[#006865]">رو همینجا پیدا می کنید!!</span>
+            </h3>
+            <p className="text-sm leading-7 text-[#555555] sm:text-base md:text-lg md:leading-8">
+              برجسته ترین اساتید بزرگترین مجموعه برنامه نویسی
+              <br className="hidden md:block" />
               استان مازندران رو بهتر بشناسیم !
-              </span>
-            </div>
-     
+            </p>
+          </div>
+
+          <div className="flex w-full justify-center md:w-1/2">
+            <img
+              src="/src/img/teacher slider.svg"
+              alt="اساتید"
+              className="h-auto w-64 sm:w-80 md:w-98.75 md:-mt-4"
+            />
           </div>
         </div>
-</div>
+      </div>
+    </section>
+  );
+};
 
-</div>
-
-</div>
-
-</div>
-
-    </>
-  )
-}
-export default TeacherContent
+export default TeacherContent;
