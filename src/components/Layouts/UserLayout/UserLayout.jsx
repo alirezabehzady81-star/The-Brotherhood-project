@@ -1,6 +1,6 @@
-import React from 'react'
+
 import UserPanel from './UserPanel/UserPanel'
-import { LoginButton } from '../../common/LoginButton/LoginButton'
+
 import { Logo } from '../../core/icons/Logo/Logo'
 import AccountButton from '../../common/AccountButton/AccountButton'
 
