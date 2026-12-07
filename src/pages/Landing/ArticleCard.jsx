@@ -6,20 +6,20 @@ const groupA = [
     id: 1,
     title: "از کجا مشتری پیدا کنم؟ راه‌های پیدا کردن مشتری",
     img: "/src/img/Rectangle 41 (1).svg",
-    to: "/articles/1",
+    to: "/ArticlesNews",
     wide: true,
   },
   {
     id: 4,
     title: "جذب مشتری با تبلیغات دهان به دهان",
     img: "/src/img/Rectangle 43.svg",
-    to: "/articles/4",
+    to: "/ArticlesNews",
   },
   {
     id: 5,
     title: "ورود به دنیای آنلاین؛ راهی مطمئن برای افزایش فروش",
     img: "/src/img/Rectangle 42.svg",
-    to: "/articles/5",
+    to: "/ArticlesNews",
   },
 ];
 
@@ -28,19 +28,19 @@ const groupB = [
     id: 2,
     title: "بازاریابی حسی راهی ساده و کم هزینه برای افزایش فروش",
     img: "/src/img/Rectangle 38.svg",
-    to: "/articles/2",
+    to: "/ArticlesNews",
   },
   {
     id: 3,
     title: "دنیای آنلاین؛ راهی برای افزایش فروش",
     img: "/src/img/Rectangle 37.svg",
-    to: "/articles/3",
+    to: "/ArticlesNews",
   },
   {
     id: 6,
     title: "نیازهای مشتری را بشناسید تا درآمدتان بیشتر شود",
     img: "/src/img/Rectangle 40.svg",
-    to: "/articles/6",
+    to: "/ArticlesNews",
     wide: true,
   },
 ];
