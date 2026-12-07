@@ -1,6 +1,5 @@
 import React from 'react'
-import { LoginButton } from '../../../components/common/LoginButton/LoginButton'
-import { Logo } from '../../../components/core/icons/Logo/Logo'
+
 import { SocialMedia } from '../../../components/common/SocialMedia/SocialMedia'
 import { Email } from '../../../components/common/Email/Email'
 import img404 from "./../../../assets/pictures/Image/404 1.png";
@@ -9,13 +8,7 @@ const Error404 = () => {
   return (
 
     <div className="min-h-screen flex flex-col justify-between">
-      {/* header */}
-      <div className="w-full h-30 flex justify-center items-end">
-        <div className="h-12.5 w-312 mb-4.25 flex justify-between items-center">
-          <Logo />
-          <LoginButton />
-        </div>
-      </div>
+    
       {/* content */}
 
 <div className="relative w-[834px] h-[536px] mt-[109px] mx-auto rounded-[30px] bg-gradient-to-br from-[rgba(228,137,0,0.5)] to-[rgba(1,206,201,0.5)] backdrop-blur-[4px]">

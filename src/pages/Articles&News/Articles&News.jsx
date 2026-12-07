@@ -6,12 +6,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { setRowsOfPage } from "../../redux/reducer/article.reducer";
 import SelectProduct from "./Select";
 import { HeaderContent } from "./HeaderContent";
-import Header from "../../components/partials/Header/Header";
+
 
 import Podcasts from "./Podcasts";
 import SuggestedPosts from "./suggestedPosts";
 import Courses from "./Courses";
-import Footer from "../../components/partials/Footer/Footer";
+
 
 
 const ArticlesNews = () => {
@@ -20,11 +20,7 @@ const ArticlesNews = () => {
 
   return (
     <div className="w-full min-h-screen overflow-x-hidden bg-[#f9f9f9]">
-      <div className="w-full h-16 md:h-30">
-<Header/>
 
-
-      </div>
       <HeaderContent />
 
       <section>
@@ -67,7 +63,7 @@ const ArticlesNews = () => {
       </section>
 
       <div className="">
-    <Footer/>
+
 
       </div>
     </div>

@@ -24,6 +24,7 @@ const isLoggedIn = () => {
 import {Landing} from "../../pages/Landing/Landing";
 import ArticlesNews from "../../pages/Articles&News/Articles&News";
 import { ArticleNewsDetails } from "../../pages/Articles&News/ArticlesNews and details/ArticleNewsDetails";
+import { MainLayout } from "../../components/Layouts/MainLayout/MainLayout.jsx";
 // import UserProfile from "../../pages/Userprofile/UserProfile";
 // import { Profile } from "../../pages/Userprofile/Dashboard/Profile";
 // import MyCourses from "../../pages/Userprofile/Dashboard/MyCourses";
@@ -34,19 +35,37 @@ import { ArticleNewsDetails } from "../../pages/Articles&News/ArticlesNews and d
 
 const Routes = createBrowserRouter([
 
-
+   {
+    element: <MainLayout/>,
+    children: [
       { path: "*", element: <Error404 /> },
-
+{ path: "/", element: <Landing /> },
     { path: "/Authentication/singUp", element: <Navigate to="/Authentication/singUp/step1" replace /> },
     { path: "/Authentication/login", element: <Navigate to="/Authentication/logIn/step1" replace /> },
     { path: "/Authentication", element: <Navigate to="/Authentication/singUp/step1" replace /> },
     { path: "/Authentication",element:  <AuthWrapper />,children: [...AuthenticationRouter]},
     { path: "/userpanel",element: isLoggedIn()? <UserLayout />: <Navigate to="/Authentication/logIn/step1" replace />,children: [...UserPanelRouter]},
-  {
-    path: "/",
-   
-    children: [{ path: "/", element: <Landing /> }],
+      {
+    path: "/ArticlesNews",
+    element: <ArticlesNews/>,
+  
   },
+      {
+   path: "/ArticlesNewsDetail/:id",
+    element: <ArticleNewsDetails/>,
+  
+  },
+  
+  
+  
+  ]},
+
+
+  // {
+  //   path: "/",
+   
+  //   children: [{ path: "/", element: <Landing /> }],
+  // },
     {
     path: "/ArticlesNews",
     element: <ArticlesNews/>,

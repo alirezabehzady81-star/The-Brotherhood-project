@@ -5,8 +5,7 @@ import { BigCard } from "./BigCard";
 import ContentFooter from "./ContentFooter";
 import Comment from "./Comment";
 import RelatedCourses from "./CourseCard";
-import Footer from "../../../components/partials/Footer/Footer";
-import Header from "../../../components/partials/Header/Header";
+
 import { useParams } from "react-router-dom";
 import { GetArticleDetail } from "../../../services/ArticleNews/GetArticleDetail";
 
@@ -36,9 +35,7 @@ export function ArticleNewsDetails() {
 
   return (
     <div className="w-full min-h-screen overflow-x-hidden bg-[#F9F9F9]">
-      <div className="w-full h-16 md:h-30 bg-[#F9F9F9]">
-    <Header/>
-      </div>
+    
 
       <div
         dir="rtl"
@@ -81,7 +78,7 @@ export function ArticleNewsDetails() {
       
       </div>
         <div className="">
-    <Footer/>
+
 
       </div>
     </div>

@@ -25,10 +25,10 @@ const UserPanel = () => {
     }
 
     return (
-        <div className="relative mx-auto w-full max-w-[1250px] min-h-[500px] lg:min-h-[813px] rounded-[15px] shadow-[0px_1px_10px_0px_rgba(0,0,0,0.25)] overflow-hidden flex bg-white">
+        <div dir='rtl'  className=" mt-4 relative mx-auto w-full max-w-[1250px] min-h-[500px] lg:min-h-[813px] rounded-[15px] shadow-[0px_1px_10px_0px_rgba(0,0,0,0.25)] overflow-hidden flex bg-white">
 
             {/* Sidebar */}
-            <aside className={`absolute lg:relative z-30 top-0 right-0 h-full w-[250px] sm:w-[280px] lg:w-[308px] shrink-0 bg-[#01CEC9] flex flex-col items-center text-[rgba(0,59,57,1)] transition-transform duration-300 ${menuOpen ? 'translate-x-0' : 'translate-x-full'} lg:translate-x-0`}>
+            <aside className={` absolute lg:relative z-30 top-0 right-0 h-full w-[250px] sm:w-[280px] lg:w-[308px] shrink-0 bg-[#01CEC9] flex flex-col items-center text-[rgba(0,59,57,1)] transition-transform duration-300 ${menuOpen ? 'translate-x-0' : 'translate-x-full'} lg:translate-x-0`}>
 
                 {/* Profile */}
                 <div className="mt-8 lg:mt-[47px] w-[90px] h-[90px] lg:w-[125px] lg:h-[125px] rounded-full bg-[whitesmoke] overflow-hidden shrink-0">

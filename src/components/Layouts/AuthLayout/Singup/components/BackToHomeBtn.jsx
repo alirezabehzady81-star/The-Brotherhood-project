@@ -1,7 +1,10 @@
 // import React from 'react'
 
+import { Link } from "react-router-dom";
+
 const BackToHomeBtn = () => {
   return (
+    <Link to="/">
     <div className="w-28 absolute bottom-8 left-9.75">
       <svg
         width="112"
@@ -23,6 +26,7 @@ const BackToHomeBtn = () => {
         />
       </svg>
     </div>
+    </Link>
   );
 };
 
