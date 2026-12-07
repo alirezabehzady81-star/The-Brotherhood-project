@@ -1,18 +1,31 @@
+@import "@heroui/styles"; 
 /* import tailwind css */
 @import "tailwindcss";
 /* body styles */
-@font-face {
-  font-family: "yekan";
-  src: url("../fonts/Yekan.ttf");
+
+:root {
+  
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
 }
 
-@font-face {
-  font-family: "cherry";
-  src: url("../fonts/CherryBomb.ttf");
-}
+
 
 body {
   margin: 0;
-  direction: rtl;
-  font-family: "yekan";
+  overflow-x: hidden;
+}
+
+#root {
+  width: 1440px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
 }
